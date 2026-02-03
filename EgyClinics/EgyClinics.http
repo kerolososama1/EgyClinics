@@ -1,0 +1,6 @@
+@EgyClinics_HostAddress = http://localhost:5159
+
+GET {{EgyClinics_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
