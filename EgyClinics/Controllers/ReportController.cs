@@ -16,9 +16,7 @@ namespace EgyClinics.Controllers
     [Authorize("Doctor")]
     public class ReportController : ControllerBase
     {
-        private readonly IReportRepository _reportRepo;
         private readonly UnitOFWork unitOFWork;
-
         public ReportController(UnitOFWork unitOFWork)
         {
             this.unitOFWork = unitOFWork;
@@ -27,6 +25,10 @@ namespace EgyClinics.Controllers
         public async Task<IActionResult> Create(CreateReportDto dto)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized("User not authenticated");
+            }
             var doctor = await unitOFWork.DoctorRepo.GetDoctorByUserId(userId);
             if (doctor == null)
             {
@@ -44,20 +46,24 @@ namespace EgyClinics.Controllers
                 PatientId = patient.Id,
                 CreatedAt = DateTime.UtcNow
             };
-            await _reportRepo.Create(report);
-            unitOFWork.Save();
+            await unitOFWork.ReportRepo.Create(report);
+            await unitOFWork.Save();
             return Ok("Report created successfully");
         }
         [HttpGet("MyReports")]
         public async Task<IActionResult> GetMyReports()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized("User not authenticated");
+            }
             var doctor = await unitOFWork.DoctorRepo.GetDoctorByUserId(userId);
             if (doctor == null)
             {
                 return BadRequest("Doctor not found");
             }
-            var reports = await _reportRepo.GetByDoctorId(doctor.Id);
+            var reports = await unitOFWork.ReportRepo.GetByDoctorId(doctor.Id);
             var result = reports.Select(r => new
             {
                 r.Id,
@@ -70,39 +76,46 @@ namespace EgyClinics.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, CreateReportDto dto)
         {
-            var report = await _reportRepo.GetById(id);
+            var report = await unitOFWork.ReportRepo.GetById(id);
             if (report == null)
             {
                 return NotFound("Report not found");
             }
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized("User not authenticated");
+            }
             var doctor = await unitOFWork.DoctorRepo.GetDoctorByUserId(userId);
             if (doctor == null || report.DoctorId != doctor.Id)
             {
                 return Unauthorized("You can't edit this report");
             }
             report.Description = dto.Description;
-            await _reportRepo.Update(report);
-            unitOFWork.Save();
+            await unitOFWork.Save();
             return Ok("Report updated successfully");
         }
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var report = await _reportRepo.GetById(id);
+            var report = await unitOFWork.ReportRepo.GetById(id);
             if (report == null)
             {
                 return NotFound("Report not found");
             }
 
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized("User not authenticated");
+            }
             var doctor = await unitOFWork.DoctorRepo.GetDoctorByUserId(userId);
             if (doctor == null || report.DoctorId != doctor.Id)
             {
                 return Unauthorized("You can't delete this report");
             }
-            await _reportRepo.Delete(report);
-            unitOFWork.Save();
+             unitOFWork.ReportRepo.Delete(report);
+            await unitOFWork.Save();
             return Ok("Report deleted successfully");
         }
     }

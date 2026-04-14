@@ -160,7 +160,7 @@ namespace EgyClinics.Controllers
             var roles = await _userManager.GetRolesAsync(user); 
             var claims = new List<Claim> {
                 new Claim(ClaimTypes.NameIdentifier,user.Id), 
-                new Claim(ClaimTypes.Email,user.Email),
+                new Claim(ClaimTypes.Email,user.Email!),
                 new Claim("FirstName", user.FName),
                 new Claim("LastName", user.LName) 
             };
@@ -168,7 +168,7 @@ namespace EgyClinics.Controllers
             {
                 claims.Add(new Claim(ClaimTypes.Role, role));
             }
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Key"]));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Key"]!));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             var token = new JwtSecurityToken(
                 issuer: _configuration["JWT:Issuer"],
@@ -203,7 +203,7 @@ namespace EgyClinics.Controllers
             $"{_configuration["App:ApiBaseUrl"]}/api/Account/reset-password" +
             $"?email={user.Email}&token={HttpUtility.UrlEncode(token)}";
             await emailService.SendAsync(
-            user.Email,
+            user.Email!,
             "Reset Password",
             $"<a href='{link}'>Reset Password</a>"
             );

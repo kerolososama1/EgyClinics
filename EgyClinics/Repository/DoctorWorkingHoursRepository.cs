@@ -64,7 +64,7 @@ namespace EgyClinics.Repository
         {
             await context.DoctorWorkingHours.AddAsync(workingHours);
         }
-        public async Task Delete(DoctorWorkingHours workingHours)
+        public void Delete(DoctorWorkingHours workingHours)
         {
             context.DoctorWorkingHours.Remove(workingHours);
         }

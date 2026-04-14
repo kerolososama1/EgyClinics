@@ -21,21 +21,22 @@ namespace EgyClinics.Repository
 
         }
 
-        public async Task Remove(Clinic clinic)
+        public void Remove(Clinic clinic)
         {
                  Context.Clinics.Remove(clinic);
 
         }
 
-        public async Task<Clinic> GetById(int id)
+        public async Task<Clinic?> GetById(int id)
         {
             var clinic =await Context.Clinics.Include(d => d.Doctors).FirstOrDefaultAsync(c => c.Id == id);
+            
             return clinic;
         }
 
-        public async Task Update(Clinic clinic)
+        public void Update(Clinic clinic)
         {
-            Context.Clinics.Update(clinic);
+             Context.Clinics.Update(clinic);
         }
 
         public async Task<ICollection<Clinic>> ViewAllClinics()

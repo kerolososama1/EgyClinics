@@ -32,7 +32,7 @@ namespace EgyClinics.Repository
             await context.Payments.AddAsync(payment);
         }
 
-        public async Task Update(Payment payment)
+        public void Update(Payment payment)
         {
             context.Payments.Update(payment);
         }

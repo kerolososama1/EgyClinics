@@ -31,7 +31,7 @@ namespace EgyClinics.Controllers
                 Address = clinicDto.Address,
             };
             await unitOFWork.ClinicRepo.Create(clinic);
-            unitOFWork.Save();
+            await unitOFWork.Save();
             return Ok("Clinic Created Successfully");
         }
         [HttpGet("GetAll")]
@@ -79,8 +79,8 @@ namespace EgyClinics.Controllers
             {
                 return NotFound("Not Clinic Found");
             }
-            await unitOFWork.ClinicRepo.Remove(clinic);
-            unitOFWork.Save();
+            unitOFWork.ClinicRepo.Remove(clinic);
+            await unitOFWork.Save();
             return Ok("Clinic removed successfully");
         }
         [HttpPut]
@@ -94,8 +94,8 @@ namespace EgyClinics.Controllers
             Dbclinic.Name=clinicDto.Name;
             Dbclinic.Phone=clinicDto.Phone;
             Dbclinic.Address=clinicDto.Address;
-            await unitOFWork.ClinicRepo.Update(Dbclinic);
-            unitOFWork.Save();
+             unitOFWork.ClinicRepo.Update(Dbclinic);
+            await unitOFWork.Save();
             return Ok("clinic updated sucessfuly");
         }
     }

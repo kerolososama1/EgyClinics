@@ -59,7 +59,7 @@ namespace EgyClinics.Controllers
                 Notes = dto.Notes
             };
             await unitOfWork.AppointmentRepo.Create(appointment);
-            unitOfWork.Save();
+            await unitOfWork.Save();
             return Ok(new
             {
                 appointment.Id,
@@ -207,8 +207,8 @@ namespace EgyClinics.Controllers
                 return NotFound("Appointment not found");
             }
 
-            await unitOfWork.AppointmentRepo.Delete(appointment);
-            unitOfWork.Save();
+            unitOfWork.AppointmentRepo.Delete(appointment);
+            await unitOfWork.Save();
             return Ok("Appointment deleted successfully");
         }
 
@@ -240,8 +240,8 @@ namespace EgyClinics.Controllers
             appointment.AppointmentTime = dto.AppointmentTime;
             appointment.Notes = dto.Notes;
 
-            await unitOfWork.AppointmentRepo.Update(appointment);
-            unitOfWork.Save();
+            unitOfWork.AppointmentRepo.Update(appointment);
+            await unitOfWork.Save();
             return Ok("Appointment updated successfully");
         }
         [HttpPut("{id}/status")]
@@ -255,8 +255,8 @@ namespace EgyClinics.Controllers
                 return NotFound("Appointment not found");
             }
             appointment.Status = dto.Status;
-            await unitOfWork.AppointmentRepo.Update(appointment);
-            unitOfWork.Save();
+            unitOfWork.AppointmentRepo.Update(appointment);
+            await unitOfWork.Save();
             return Ok("Appointment status updated");
         }
     }

@@ -7,7 +7,7 @@ namespace EgyClinics.Interface
         public Task<ICollection<Doctor>> GetAll();
         public Task<Doctor?> GetById(int id);
         public Task<ICollection<Doctor>> GetByClinicId(int clinicId);
-        public Task Update(Doctor doctor);
+        public void Update(Doctor doctor);
         public Task<Doctor?> GetDoctorByUserId(string userId);
     }
 }

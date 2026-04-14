@@ -68,8 +68,8 @@ namespace EgyClinics.Controllers
             doctor.Phone = dto.Phone;
             doctor.ClinicId= dto.ClinicId;
 
-            await unitOfWork.DoctorRepo.Update(doctor);
-            unitOfWork.Save(); 
+            unitOfWork.DoctorRepo.Update(doctor);
+            await unitOfWork.Save();  
             return Ok("Doctor updated successfully");
         }
     }
