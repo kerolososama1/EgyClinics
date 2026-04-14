@@ -7,6 +7,6 @@ namespace EgyClinics.Interface
         public Task<Payment?> GetById(int id);
         public Task<Payment?> GetByAppointmentId(int appointmentId);
         public Task Create(Payment payment);
-        public Task Update(Payment payment);
+        public void Update(Payment payment);
     }
 }

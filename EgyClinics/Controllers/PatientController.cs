@@ -75,6 +75,10 @@ namespace EgyClinics.Controllers
         public async Task<IActionResult> updateProfile(PatientDto patientDto)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized("User not authenticated");
+            }
             var patientDb = await unitOFWork.PatientRepo.GetPatientById(userId);
             if (patientDb == null)
             {
@@ -85,8 +89,8 @@ namespace EgyClinics.Controllers
             patientDb.Phone=patientDto.Phone;
             patientDb.DateOfBirth=patientDto.DateOfBirth;
             patientDb.Gender=patientDto.Gender;
-            await unitOFWork.PatientRepo.Update(patientDb);
-            unitOFWork.Save();
+             unitOFWork.PatientRepo.Update(patientDb);
+            await unitOFWork.Save();
             return Ok("Profile Updated Successfully");
         }
     }

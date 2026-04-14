@@ -37,7 +37,7 @@ namespace EgyClinics.Repository
                 FirstOrDefaultAsync(c => c.Id == id);
             return appointment;
         }
-        public async Task Delete(Appointment appointment)
+        public void Delete(Appointment appointment)
         {
             context.Appointments.Remove(appointment);
         }
@@ -70,7 +70,7 @@ namespace EgyClinics.Repository
                 .ToListAsync();
         }
 
-        public async Task Update(Appointment appointment)
+        public void Update(Appointment appointment)
         {
             context.Appointments.Update(appointment);
         }
@@ -79,7 +79,10 @@ namespace EgyClinics.Repository
         {
             var appointment = await context.Appointments
                 .FirstOrDefaultAsync(a => a.Id == appointmentId);
-            appointment.Status = newStatus;
+            if (appointment != null)
+            {
+                appointment.Status = newStatus;
+            }
         }
 
        

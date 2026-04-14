@@ -42,7 +42,7 @@ namespace EgyClinics.Repository
                 .Where(d => d.ClinicId == clinicId)
                 .ToListAsync();
         }
-        public async Task Update(Doctor doctor)
+        public void Update(Doctor doctor)
         {
             context.Doctors.Update(doctor);
         }

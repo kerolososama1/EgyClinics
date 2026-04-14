@@ -41,7 +41,7 @@ namespace EgyClinics.Repository
                 .FirstOrDefaultAsync(x => x.Id == id && x.DoctorId == doctorId);
         }
 
-        public async Task DeleteAsync(DoctorDayOff dayOff)
+        public void Delete(DoctorDayOff dayOff)
         {
             _context.DoctorDaysOff.Remove(dayOff);
         }

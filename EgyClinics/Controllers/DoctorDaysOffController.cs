@@ -48,7 +48,7 @@ namespace EgyClinics.Controllers
             };
 
             await unitOFWork.DoctorDaysOffRepo.AddAsync(dayOff);
-            unitOFWork.Save();
+            await unitOFWork.Save();
             return Ok("Day off added successfully.");
         }
         [HttpGet("{doctorId}")]
@@ -85,8 +85,8 @@ namespace EgyClinics.Controllers
             if (dayOff == null)
                 return NotFound();
 
-            await unitOFWork.DoctorDaysOffRepo.DeleteAsync(dayOff);
-            unitOFWork.Save();
+            unitOFWork.DoctorDaysOffRepo.Delete(dayOff);
+            await unitOFWork.Save();
             return Ok("Day off deleted successfully.");
         }
     }

@@ -12,14 +12,14 @@ namespace EgyClinics.Repository
         {
             this.Context = egyClinicsDbContext;
         }
-        public async Task Update(Patient patient)
+        public void Update(Patient patient)
         {
             Context.Patients.Update(patient);
         }
-        public async Task<Patient> GetPatientById(string id)
+        public async Task<Patient?> GetPatientById(string id)
         {
             var patient = await Context.Patients.FirstOrDefaultAsync(c => c.UserId == id);
-            return patient;
+            return patient!;
         }
         public async Task<Patient?> GetPatientByUserId(string userId)
         {
@@ -38,9 +38,10 @@ namespace EgyClinics.Repository
             return patients;
         }
 
-        public async Task<Patient> GetbyId(int id)
+        public async Task<Patient?> GetbyId(int id)
         {
-            return await Context.Patients.FirstOrDefaultAsync(p=>p.Id == id);
+            var patient=await Context.Patients.FirstOrDefaultAsync(p=>p.Id == id);
+                return patient;
         }
     }
 }

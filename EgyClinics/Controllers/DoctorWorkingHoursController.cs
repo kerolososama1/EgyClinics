@@ -37,7 +37,7 @@ namespace EgyClinics.Controllers
                 End = dto.End
             };
             await unitOFWork.DoctorWorkingHoursRepo.Create(workingHours);
-            unitOFWork.Save();
+            await unitOFWork.Save();
             return Ok("Working hours created successfully");
         }
         [HttpGet("{doctorId}/doctor")]
@@ -74,8 +74,8 @@ namespace EgyClinics.Controllers
             if (hours == null)
                 return NotFound();
 
-            await unitOFWork.DoctorWorkingHoursRepo.Delete(hours);
-            unitOFWork.Save();
+            unitOFWork.DoctorWorkingHoursRepo.Delete(hours);
+            await unitOFWork.Save();
             return Ok("Working hours deleted successfully");
         }
     }

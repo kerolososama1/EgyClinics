@@ -35,12 +35,12 @@ namespace EgyClinics.Repository
                 .ToListAsync();
         }
 
-        public async Task Update(Report report)
+        public void Update(Report report)
         {
             _context.Reports.Update(report);
         }
 
-        public async Task Delete(Report report)
+        public void Delete(Report report)
         {
             _context.Reports.Remove(report);
         }

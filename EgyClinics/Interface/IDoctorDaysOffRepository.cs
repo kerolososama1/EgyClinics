@@ -8,6 +8,6 @@ namespace EgyClinics.Interface
             Task<bool> ExistsAsync(int doctorId, DateOnly date);
             Task<List<DoctorDayOff>> GetByDoctorIdAsync(int doctorId);
             Task<DoctorDayOff?> GetByIdAndDoctorIdAsync(int id, int doctorId);
-            Task DeleteAsync(DoctorDayOff dayOff);
+            void Delete(DoctorDayOff dayOff);
     }
 }

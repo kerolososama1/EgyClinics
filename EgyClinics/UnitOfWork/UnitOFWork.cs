@@ -7,14 +7,14 @@ namespace EgyClinics.UnitOfWork
     public class UnitOFWork
     {
        private readonly EgyClinicsDbContext context;
-       private IClinicRepository _ClinicRepo;
-       private IDoctorRepository _DoctorRepo;
-       private IPaymentRepository _PaymentRepo;
-       private IPatientRepository _PatientRepo;
-       private IReportRepository _ReportRepo;
-       private IDoctorDaysOffRepository _DoctorDaysOffRepo;
-       private IDoctorWorkingHoursRepository _DoctorWorkingHoursRepo;
-       private IAppointmentRepository _AppointmentRepo;
+       private IClinicRepository? _ClinicRepo;
+       private IDoctorRepository? _DoctorRepo;
+       private IPaymentRepository? _PaymentRepo;
+       private IPatientRepository?  _PatientRepo;
+       private IReportRepository? _ReportRepo;
+       private IDoctorDaysOffRepository? _DoctorDaysOffRepo;
+       private IDoctorWorkingHoursRepository? _DoctorWorkingHoursRepo;
+       private IAppointmentRepository? _AppointmentRepo;
         public UnitOFWork(EgyClinicsDbContext _context)
         {
             this.context = _context;
@@ -107,9 +107,9 @@ namespace EgyClinics.UnitOfWork
                 return _PaymentRepo;
             }
         }
-        public void Save()
+        public async Task Save()
         {
-            context.SaveChanges();
+           await context.SaveChangesAsync();
         }
         public void Dispose()
         {

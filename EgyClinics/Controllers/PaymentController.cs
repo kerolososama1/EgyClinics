@@ -43,8 +43,8 @@ namespace EgyClinics.Controllers
             await unitOFWork.PaymentRepo.Create(payment);
             appointment.Status = AppoinmentStatus.Pending;
             appointment.Payment = payment;
-            await unitOFWork.AppointmentRepo.Update(appointment);
-            unitOFWork.Save();
+            unitOFWork.AppointmentRepo.Update(appointment);
+            await unitOFWork.Save();
             return Ok("Payment successful and appointment completed");
         }
         [HttpPut("{id}/status")]
@@ -55,8 +55,8 @@ namespace EgyClinics.Controllers
                 return NotFound("Payment not found");
 
             payment.Status = dto.Status;
-            await unitOFWork.PaymentRepo.Update(payment);
-            unitOFWork.Save();
+            unitOFWork.PaymentRepo.Update(payment);
+            await unitOFWork.Save();
             return Ok("Payment status updated");
         }
     }
