@@ -4,7 +4,7 @@ using EgyClinics.Repository;
 
 namespace EgyClinics.UnitOfWork
 {
-    public class UnitOFWork
+    public class UnitOFWork:IUnitOfWork
     {
        private readonly EgyClinicsDbContext context;
        private IClinicRepository? _ClinicRepo;
