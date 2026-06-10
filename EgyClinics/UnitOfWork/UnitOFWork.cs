@@ -4,17 +4,17 @@ using EgyClinics.Repository;
 
 namespace EgyClinics.UnitOfWork
 {
-    public class UnitOFWork:IUnitOfWork
+    public class UnitOFWork : IUnitOfWork
     {
-       private readonly EgyClinicsDbContext context;
-       private IClinicRepository? _ClinicRepo;
-       private IDoctorRepository? _DoctorRepo;
-       private IPaymentRepository? _PaymentRepo;
-       private IPatientRepository?  _PatientRepo;
-       private IReportRepository? _ReportRepo;
-       private IDoctorDaysOffRepository? _DoctorDaysOffRepo;
-       private IDoctorWorkingHoursRepository? _DoctorWorkingHoursRepo;
-       private IAppointmentRepository? _AppointmentRepo;
+        private readonly EgyClinicsDbContext context;
+        private IClinicRepository? _ClinicRepo;
+        private IDoctorRepository? _DoctorRepo;
+        private IPaymentRepository? _PaymentRepo;
+        private IPatientRepository? _PatientRepo;
+        private IReportRepository? _ReportRepo;
+        private IDoctorDaysOffRepository? _DoctorDaysOffRepo;
+        private IDoctorWorkingHoursRepository? _DoctorWorkingHoursRepo;
+        private IAppointmentRepository? _AppointmentRepo;
         public UnitOFWork(EgyClinicsDbContext _context)
         {
             this.context = _context;
@@ -109,7 +109,7 @@ namespace EgyClinics.UnitOfWork
         }
         public async Task Save()
         {
-           await context.SaveChangesAsync();
+            await context.SaveChangesAsync();
         }
         public void Dispose()
         {

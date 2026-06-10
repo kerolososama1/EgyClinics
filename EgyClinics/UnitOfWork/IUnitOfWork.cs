@@ -1,16 +1,18 @@
-﻿namespace EgyClinics.UnitOfWork
+﻿using EgyClinics.Interface;
+
+namespace EgyClinics.UnitOfWork
 {
     public interface IUnitOfWork
     {
-        IClinicRepository ClinicRepo { get; }
-        IDoctorRepository DoctorRepo { get; }
-        IPatientRepository PatientRepo { get; }
-        IAppointmentRepository AppointmentRepo { get; }
-        IReportRepository ReportRepo { get; }
-        IDoctorDaysOffRepository DoctorDaysOffRepo { get; }
-        IDoctorWorkingHoursRepository DoctorWorkingHoursRepo { get; }
-        IPaymentRepository PaymentRepo { get; }
+        public IClinicRepository ClinicRepo { get; }
+        public IDoctorRepository DoctorRepo { get; }
+        public IPatientRepository PatientRepo { get; }
+        public IAppointmentRepository AppointmentRepo { get; }
+        public IReportRepository ReportRepo { get; }
+        public IDoctorDaysOffRepository DoctorDaysOffRepo { get; }
+        public IDoctorWorkingHoursRepository DoctorWorkingHoursRepo { get; }
+        public IPaymentRepository PaymentRepo { get; }
 
-        Task Save();
+        public Task Save();
     }
 }
