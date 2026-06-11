@@ -1,17 +1,13 @@
 using EgyClinics.Data;
-using EgyClinics.Interface;
 using EgyClinics.Models;
-using EgyClinics.Repository;
 using EgyClinics.UnitOfWork;
 using EgyClinics.Utiltity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
-using static System.Formats.Asn1.AsnWriter;
 
 namespace EgyClinics
 {
@@ -110,7 +106,7 @@ namespace EgyClinics
             builder.Services.AddSwaggerGen();
 
             builder.Services.AddScoped<IEmailService, EmailService>();
-            builder.Services.AddScoped<UnitOFWork>();
+            builder.Services.AddScoped<IUnitOfWork, UnitOFWork>();
             //builder.Services.AddScoped<IClinicRepository, ClinicRepository>();
             //builder.Services.AddScoped<IPatientRepository, PatientRepository>();
             //builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
